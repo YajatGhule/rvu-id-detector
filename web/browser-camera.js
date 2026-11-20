@@ -28,6 +28,7 @@ const cam = {
   video: null,
   canvas: null,
   session: null,
+  frame: document.createElement("canvas"), // the camera picture the detector is working on
   input: document.createElement("canvas"), // 640 x 640 picture for the model
   work: document.createElement("canvas"), // small chest picture for the colour check
   tracks: [],
@@ -53,7 +54,7 @@ async function startBrowserCamera() {
   try {
     status.textContent = "Asking for the camera...";
     const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 640, height: 480, facingMode: "user" },
+      video: { width: 640, height: 480, facingMode: chosen("cam-facing") },
       audio: false,
     });
     // the <video> stays hidden on the page: we only copy its pictures onto the canvas
@@ -80,6 +81,7 @@ async function startBrowserCamera() {
     button.hidden = true;
     document.getElementById("cam-stop").hidden = false;
     cam.running = true;
+    drawLoop();
     loop();
   } catch (error) {
     console.error(error);
@@ -116,30 +118,52 @@ function stopBrowserCamera() {
   button.disabled = false;
 }
 
-// ---- main loop: one frame at a time ----------------------------------------------------
+// value of the picked radio button in a group, e.g. chosen("cam-show") gives "all" or "bad"
+function chosen(group) {
+  return document.querySelector(`input[name="${group}"]:checked`).value;
+}
+
+// ---- two loops ---------------------------------------------------------------------------
+// drawLoop shows the camera smoothly (about 60 times a second) with the latest boxes on top.
+// loop runs the detector as fast as it can (a few times a second) and updates those boxes.
+// Keeping them apart means the boxes never disappear while the detector is busy.
+const KEEP_BOX_FRAMES = 5; // keep showing a person's box for this many missed detections
+
+function drawLoop() {
+  if (!cam.running) return;
+  const ctx = cam.canvas.getContext("2d");
+  ctx.drawImage(cam.video, 0, 0, cam.canvas.width, cam.canvas.height);
+  for (const t of cam.tracks) {
+    const wanted = chosen("cam-show") === "all" || t.state === "NOT_WEARING";
+    if (wanted && t.lost <= KEEP_BOX_FRAMES) drawBox(ctx, t, t.state);
+  }
+  requestAnimationFrame(drawLoop);
+}
+
 async function loop() {
   if (!cam.running) return;
   const started = performance.now();
-  const ctx = cam.canvas.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(cam.video, 0, 0, cam.canvas.width, cam.canvas.height);
-  const frame = ctx.getImageData(0, 0, cam.canvas.width, cam.canvas.height);
+  // copy the current camera picture, so the model and the colour check see the same frame
+  cam.frame.width = cam.video.videoWidth;
+  cam.frame.height = cam.video.videoHeight;
+  const fctx = cam.frame.getContext("2d", { willReadFrequently: true });
+  fctx.drawImage(cam.video, 0, 0);
+  const frame = fctx.getImageData(0, 0, cam.frame.width, cam.frame.height);
 
   const people = await detectPeople();
   const tracked = updateTracks(people);
   const bandColor = document.getElementById("cam-color").value;
   let wearing = 0, notWearing = 0, unsure = 0;
-  // check every chest first, then draw, so the boxes do not end up in the colour check
-  for (const t of tracked) smooth(t, frameScore(frame, t.keypoints, bandColor));
   for (const t of tracked) {
+    smooth(t, frameScore(frame, t.keypoints, bandColor));
     if (t.state === "WEARING") wearing++;
     else if (t.state === "NOT_WEARING") notWearing++;
     else unsure++;
-    drawBox(ctx, t, t.state);
   }
   const ms = Math.round(performance.now() - started);
   document.getElementById("cam-count").textContent =
     `People: ${tracked.length} | Wearing: ${wearing} | Not wearing: ${notWearing} | Not sure: ${unsure} | ${ms} ms per frame (${cam.backend})`;
-  requestAnimationFrame(loop);
+  setTimeout(loop, 0); // start the next detection straight away
 }
 
 // ---- step 2: the pose model ---------------------------------------------------------------
@@ -154,7 +178,7 @@ async function detectPeople() {
   const ictx = cam.input.getContext("2d", { willReadFrequently: true });
   ictx.fillStyle = "rgb(114,114,114)";
   ictx.fillRect(0, 0, SIZE, SIZE);
-  ictx.drawImage(cam.video, padX, padY, newW, newH);
+  ictx.drawImage(cam.frame, padX, padY, newW, newH);
   const pixels = ictx.getImageData(0, 0, SIZE, SIZE).data;
 
   // the model wants three planes (red, green, blue) with values from 0 to 1
@@ -261,7 +285,7 @@ function frameScore(frame, keypoints, bandColor) {
   cam.work.width = W;
   cam.work.height = H;
   const wctx = cam.work.getContext("2d", { willReadFrequently: true });
-  wctx.drawImage(cam.canvas, x1, y1, x2 - x1, y2 - y1, 0, 0, W, H);
+  wctx.drawImage(cam.frame, x1, y1, x2 - x1, y2 - y1, 0, 0, W, H);
   const px = wctx.getImageData(0, 0, W, H).data;
 
   // mark the pixels that are close to the band colour
@@ -421,5 +445,9 @@ function drawBox(ctx, t, state) {
 }
 
 // ---- buttons ------------------------------------------------------------------------------
-document.getElementById("cam-start").addEventListener("click", startBrowserCamera);
+// the controls are a form: pressing the button submits it, and we start the camera instead
+document.getElementById("cam-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  startBrowserCamera();
+});
 document.getElementById("cam-stop").addEventListener("click", stopBrowserCamera);
