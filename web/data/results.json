@@ -1,0 +1,6 @@
+[
+  { "label": "Photos judged correctly", "value": "82%", "note": "164 of 200 test photos" },
+  { "label": "Wrongly marked as wearing", "value": "0", "note": "people without a card" },
+  { "label": "Wearers missed", "value": "36 / 100", "note": "by the colour check" },
+  { "label": "Automatic tests", "value": "64", "note": "all passing" }
+]

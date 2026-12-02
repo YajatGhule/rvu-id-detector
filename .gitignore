@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
-data/
+/data/
 settings.json
 *.pt
 .pytest_cache/
