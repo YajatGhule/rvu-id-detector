@@ -3,6 +3,13 @@
    This file comes AFTER Bootstrap in the <head>, so our rules win when both set the same thing
    (that is the cascade: the later rule wins when the selectors are equally specific). */
 
+/* CSS variable (custom property): the blue is written once and used everywhere with var() */
+:root {
+  --rvu-blue: #0b2a5b;
+  --page-bg: #eef3fa;
+  --gap: 1rem;
+}
+
 /* universal selector + box model */
 * {
   box-sizing: border-box;
@@ -11,31 +18,31 @@
 /* element selector */
 body {
   font-family: Arial, sans-serif;
-  background-color: #eef3fa;
+  background-color: var(--page-bg);
 }
 
 /* our own colour for the top bar (class selector) */
 .bg-rvu {
-  background-color: #0b2a5b;
+  background-color: var(--rvu-blue);
 }
 
 /* page title strip under the menu */
 .page-title {
   background-color: white;
-  border-bottom: 3px solid #0b2a5b;
+  border-bottom: 3px solid var(--rvu-blue);
   padding: 18px 0;
   margin-bottom: 24px;
 }
 
 .page-title h1 {
-  color: #0b2a5b;
+  color: var(--rvu-blue);
   font-size: 1.8rem;
   margin: 0;
 }
 
 /* descendant selector: only h2 inside a card */
 .card h2 {
-  color: #0b2a5b;
+  color: var(--rvu-blue);
 }
 
 /* pseudo-class: lift a card a little when the mouse is over it */
@@ -47,7 +54,7 @@ body {
 #live {
   width: 100%;
   height: auto;
-  border: 3px solid #0b2a5b;
+  border: 3px solid var(--rvu-blue);
   max-height: 75vh;
   object-fit: contain;
   border-radius: 6px;
@@ -89,7 +96,7 @@ td {
 }
 
 th {
-  background-color: #0b2a5b;
+  background-color: var(--rvu-blue);
   color: white;
 }
 
@@ -106,14 +113,14 @@ tr:nth-child(even) {
 
 /* the delete dialog box */
 dialog {
-  border: 2px solid #0b2a5b;
+  border: 2px solid var(--rvu-blue);
   border-radius: 8px;
   padding: 20px;
   max-width: 400px;
 }
 
 footer {
-  background-color: #0b2a5b;
+  background-color: var(--rvu-blue);
   color: white;
   text-align: center;
   padding: 16px;
@@ -126,4 +133,80 @@ footer {
   .page-title h1 {
     font-size: 1.4rem;
   }
+}
+
+/* ---- Links: the four states, written in the order LVHA (link, visited, hover, active) ---- */
+main a:not(.btn):link {
+  color: #0a58ca;
+}
+
+main a:not(.btn):visited {
+  color: #6f42c1;
+}
+
+main a:not(.btn):hover {
+  color: #b02a37;
+  text-decoration: underline;
+}
+
+main a:not(.btn):focus-visible {
+  outline: 3px solid #ffc107;
+}
+
+main a:not(.btn):active {
+  color: black;
+}
+
+/* ---- Flexbox: a row of small tags that wraps onto the next line on a phone ---- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chips li {
+  background-color: white;
+  border: 1px solid var(--rvu-blue);
+  border-radius: 999px; /* px = fixed size */
+  padding: 0.25em 0.9em; /* em = relative to this element's font size */
+  font-size: 0.9rem; /* rem = relative to the page font size */
+}
+
+/* ---- Grid: pictures in equal columns, as many as fit (min 220px, then they stretch) ---- */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap);
+}
+
+.shots figure {
+  margin: 0;
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+/* responsive image: never wider than its box, height follows the width */
+.shots img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.shots figcaption {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+/* ---- Specificity: .card h2 (class + element) beats h2 alone, #live (id) beats both.
+   If two rules have the same score, the one written later wins (the cascade). ---- */
+
+/* ---- Units: % for width, vh for height of the screen, rem for text ---- */
+.page-title p {
+  max-width: 60ch; /* ch = width of the digit 0, keeps lines easy to read */
 }

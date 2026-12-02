@@ -9,6 +9,7 @@ const pages = [
   { file: "settings.html", key: "4", name: "Settings" },
   { file: "about.html", key: "5", name: "About" },
   { file: "gallery.html", key: "6", name: "Gallery" },
+  { file: "react/index.html", key: "7", name: "React" },
 ];
 const allowedFiles = ["jpg", "jpeg", "png", "bmp", "webp", "mp4", "avi", "mov", "mkv", "webm"];
 const sampleImage = "img/sample-result.jpg";
@@ -37,7 +38,7 @@ document.querySelectorAll("nav .nav-link").forEach((link) => {
   if (link.getAttribute("href") === current) link.classList.add("active");
 });
 
-// ---- 2. keyboard shortcut: press 1 to 6 to change page (not while typing) ------------
+// ---- 2. keyboard shortcut: press 1 to 7 to change page (not while typing) ------------
 document.addEventListener("keydown", (event) => {
   const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName);
   if (typing) return;

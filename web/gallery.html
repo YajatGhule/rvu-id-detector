@@ -24,6 +24,7 @@
             <li class="nav-item"><a class="nav-link" href="settings.html">Settings</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
             <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="react/index.html">React</a></li>
           </ul>
         </div>
       </div>
@@ -98,12 +99,31 @@
         </div>
       </div>
 
+      <!-- CSS Grid + responsive images: srcset lets the browser pick the small file on a phone -->
+      <section class="mt-4">
+        <h2 class="h5 mb-3">Page pictures</h2>
+        <div class="shots">
+          <figure>
+            <img src="img/shot-upload.png" srcset="img/shot-upload-small.jpg 400w, img/shot-upload.png 1000w" sizes="(max-width: 600px) 100vw, 320px" alt="The Upload page" width="1000" height="703" />
+            <figcaption>Upload page</figcaption>
+          </figure>
+          <figure>
+            <img src="img/shot-history.png" srcset="img/shot-history-small.jpg 400w, img/shot-history.png 1000w" sizes="(max-width: 600px) 100vw, 320px" alt="The History page" width="1000" height="703" />
+            <figcaption>History page</figcaption>
+          </figure>
+          <figure>
+            <img src="img/shot-settings.png" srcset="img/shot-settings-small.jpg 400w, img/shot-settings.png 1000w" sizes="(max-width: 600px) 100vw, 320px" alt="The Settings page" width="1000" height="703" />
+            <figcaption>Settings page</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <!-- Form with Bootstrap classes + modal -->
       <h2 class="h4 mt-4">Send feedback</h2>
       <form class="row g-3" id="feedback" novalidate>
         <div class="col-md-6">
           <label for="fname" class="form-label">Your name</label>
-          <input type="text" class="form-control" id="fname" required />
+          <input type="text" class="form-control" id="fname" required pattern="[A-Za-z ]{2,30}" maxlength="30" title="2 to 30 letters" />
         </div>
         <div class="col-md-6">
           <label for="fkind" class="form-label">About</label>
