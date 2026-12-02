@@ -6,6 +6,42 @@
     <title>Presentation - RVU ID Card Detector</title>
     <link rel="stylesheet" href="bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .viewer { max-width: 1000px; margin: 0 auto; }
+      .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #0b2a5b; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+      .stage { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: top left; color: #fff; font-family: Calibri, Arial, sans-serif; }
+      .sl { position: absolute; inset: 0; padding: 56px 80px; display: none; flex-direction: column; background: #0b2a5b; }
+      .sl.on { display: flex; }
+      .sl.light { background: #fff; color: #17233d; }
+      .sl h2 { font-size: 52px; font-weight: 700; margin: 0 0 28px; }
+      .sl h3 { font-size: 30px; font-weight: 700; margin: 0 0 8px; color: #ffc107; }
+      .sl.light h3 { color: #0b2a5b; }
+      .sl p, .sl li { font-size: 28px; line-height: 1.35; }
+      .sl ul { padding-left: 32px; margin: 0; }
+      .sl li { margin-bottom: 12px; }
+      .grid { display: grid; gap: 20px; flex: 1; }
+      .g2 { grid-template-columns: 1fr 1fr; }
+      .g3 { grid-template-columns: 1fr 1fr 1fr; }
+      .g4 { grid-template-columns: repeat(4, 1fr); }
+      .g6 { grid-template-columns: repeat(6, 1fr); }
+      .card2 { background: #eef2fa; border-radius: 12px; padding: 20px 24px; color: #17233d; }
+      .card2 h3 { color: #0b2a5b; font-size: 28px; }
+      .card2 p { font-size: 24px; margin: 0; }
+      .big { font-size: 72px; font-weight: 700; color: #0b2a5b; line-height: 1; margin-bottom: 10px; }
+      .shots { display: flex; gap: 20px; flex: 1; min-height: 0; align-items: flex-start; }
+      .shots figure { margin: 0; flex: 1; min-width: 0; }
+      .shots img { width: 100%; border-radius: 8px; border: 2px solid #ccd5e6; display: block; }
+      .shots figcaption { font-size: 22px; margin-top: 6px; }
+      .arrow { font-size: 40px; color: #0b2a5b; }
+      .sl table { margin-bottom: 0; }
+      .sl tr { background: none !important; }
+      .shots .r img { height: 190px; object-fit: cover; object-position: top; }
+      .shots .r figcaption { font-size: 18px; }
+      .sl td { background: none !important; color: inherit !important; border: 0 !important; box-shadow: none !important; padding: 4px 28px 4px 0 !important; }
+      .t24 { font-size: 24px !important; }
+      .muted { color: #b8c6e4; }
+      .controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    </style>
   </head>
 
   <body>
@@ -33,17 +69,52 @@
     <header class="page-title">
       <div class="container">
         <h1>Presentation</h1>
-        <p class="text-muted mb-0">The slides of the Web Technology mini project.</p>
+        <p class="text-muted mb-0">The slides of the Web Technology mini project. Use the arrow keys or the buttons.</p>
       </div>
     </header>
 
     <main class="container">
-      <div class="card mb-4">
-        <div class="card-body">
-          <h2 class="h5 card-title">RVU ID Card Detector slides</h2>
-          <p>The deck covers the abstract, the existing and proposed system, the web technologies used (HTML, CSS, JavaScript and Bootstrap), the pages built, the results and the conclusion.</p>
-          <a class="btn btn-warning" href="presentation.pptx" download>Download the slides (PowerPoint)</a>
-          <a class="btn btn-outline-secondary" href="https://github.com/YajatGhule/rvu-id-detector">Source code on GitHub</a>
+      <div class="viewer">
+        <div class="frame" id="frame" aria-label="Slides">
+          <div class="stage" id="stage">
+<section class="sl " data-title="Title"><div style="margin:auto 0"><h2 style="font-size:84px;margin-bottom:10px">RVU ID Card Detector</h2>
+<p style="font-size:34px" class="muted">A web application that checks the college ID card in the browser</p>
+<p style="margin-top:26px">Web Technology Mini Project &middot; Section GC-C</p>
+<table style="font-size:24px;margin-top:10px;border-collapse:collapse"><tr class="muted"><td style="padding:4px 28px 4px 0">Name</td><td style="padding-right:28px">USN</td><td>Student ID</td></tr>
+<tr><td>Yajat Vinay Ghule</td><td>2RUA26CSE0154</td><td>RVUM26CSE031</td></tr>
+<tr><td>Mallikarjuna</td><td>2RUA26CSE0067</td><td>RVUM26CSE141</td></tr>
+<tr><td>Vivin Premsagar K</td><td>2RUA26CSE0152</td><td>RVUM26CSE047</td></tr>
+<tr><td>Yaksha M</td><td>2RUA26CSE0155</td><td>RVUM26CSE179</td></tr></table>
+<p class="t24 muted" style="margin-top:22px">Under the guidance of Dr. Kruthika SG &middot; School of Computer Science and Engineering, RV University, Mysuru</p></div></section>
+<section class="sl light" data-title="Agenda"><h2>Agenda</h2><div class="grid g2" style="grid-auto-rows:min-content"><p>01 &nbsp;Abstract</p><p>06 &nbsp;Results</p><p>02 &nbsp;Existing System</p><p>07 &nbsp;Conclusion</p><p>03 &nbsp;Proposed System</p><p>08 &nbsp;Screenshots</p><p>04 &nbsp;Methodology</p><p>09 &nbsp;References</p><p>05 &nbsp;Outcome</p></div></section>
+<section class="sl light" data-title="Abstract"><h2>Abstract</h2><div style="display:flex;gap:40px;flex:1"><p style="flex:2;font-size:25px">RVU ID Card Detector is a web application built with HTML, CSS, JavaScript and Bootstrap. The user opens the website in a browser on the same laptop and picks a live webcam, an uploaded photo or a video. Every person gets a box: green when the card is worn, red when it is not and grey when the program is not sure. A student seen without the card for a few seconds goes into a history table with a small photo. The pages talk to a FastAPI server over HTTP, or run the detector inside the browser, so no data leaves the computer.</p>
+<div class="card2" style="flex:1"><h3>Keywords</h3><ul class="t24"><li>HTML5 and CSS3</li><li>JavaScript (ES6)</li><li>Bootstrap 5</li><li>Responsive design</li><li>HTTP and REST routes</li><li>ONNX Runtime Web</li><li>Local and private</li></ul></div></div></section>
+<section class="sl light" data-title="Existing System"><h2>Existing System</h2><div class="grid g2" style="grid-template-rows:1fr 1fr"><div class="card2"><h3 style="">Manual checking</h3><p style="">A guard or teacher looks at each student. There is no web page to open and no record is kept.</p></div><div class="card2"><h3 style="">RFID or barcode gates</h3><p style="">Proves a student has a card, not that it is worn. Needs gate hardware and has no browser view.</p></div><div class="card2"><h3 style="">Face recognition apps</h3><p style="">Identify the person but not the ID card. Face data goes to a server, which raises privacy concerns.</p></div><div class="card2"><h3 style="">Online detection websites</h3><p style="">One photo at a time, sent to a remote server. No live view, history or phone layout.</p></div></div><p class="t24" style="margin:16px 0 0"><b>Limitation:</b> none gives a live, phone friendly web page that keeps data on the laptop.</p></section>
+<section class="sl light" data-title="Proposed System"><h2>Proposed System</h2><div style="display:flex;gap:40px;flex:1"><ul style="flex:1.2"><li>A six page website, built with HTML, CSS, JS and Bootstrap</li><li>Opens in any browser on the laptop, with no install</li><li>Uses the webcam, an uploaded photo or a video</li><li>Pages show a live view, a count and a history table</li><li>Bootstrap grid fits laptop and phone screens</li><li>Works offline and keeps all data local</li></ul>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center"><div class="card2"><h3 style="">Browser</h3><p style="">HTML, CSS, JS, Bootstrap pages</p></div><div class="arrow">&#8595;</div><div class="card2"><h3 style="">Web server</h3><p style="">FastAPI over HTTP, YOLO11 model</p></div><div class="arrow">&#8595;</div><div class="card2"><h3 style="">Webcam / file</h3><p style="">Pictures to check</p></div></div></div></section>
+<section class="sl light" data-title="Methodology"><h2 style="margin-bottom:12px">Methodology</h2><h3>Front end (what the user sees)</h3><div class="grid g4" style="flex:none;margin-bottom:20px"><div class="card2"><h3 style="">1. HTML</h3><p style="">Pages, tables, forms and the camera image</p></div><div class="card2"><h3 style="">2. CSS</h3><p style="">Colours, box model, layout and media queries</p></div><div class="card2"><h3 style="">3. JavaScript</h3><p style="">DOM, events and form checks</p></div><div class="card2"><h3 style="">4. Bootstrap</h3><p style="">Navbar, grid, cards and phone layout</p></div></div><h3>Back end (how a request is handled)</h3><div class="grid g6" style="flex:none"><div class="card2"><h3 style="font-size:22px">1. Request</h3><p style="font-size:19px">Browser asks a URL</p></div><div class="card2"><h3 style="font-size:22px">2. Route</h3><p style="font-size:19px">/stream, /api/upload</p></div><div class="card2"><h3 style="font-size:22px">3. Detect</h3><p style="font-size:19px">YOLO11 finds people</p></div><div class="card2"><h3 style="font-size:22px">4. Decide</h3><p style="font-size:19px">Band colour and vote</p></div><div class="card2"><h3 style="font-size:22px">5. Respond</h3><p style="font-size:19px">Stream or stats sent back</p></div><div class="card2"><h3 style="font-size:22px">6. Display</h3><p style="font-size:19px">Boxes and history table</p></div></div></section>
+<section class="sl light" data-title="Outcome"><h2>Outcome</h2><div class="grid g3" style="flex:none;margin-bottom:20px"><div class="card2"><h3 style="">Home page</h3><p style="">Live view, count, camera form</p></div><div class="card2"><h3 style="">Upload page</h3><p style="">Form for a photo or video</p></div><div class="card2"><h3 style="">History page</h3><p style="">Table, photo, CSV, delete</p></div><div class="card2"><h3 style="">Settings page</h3><p style="">Form with JS input checks</p></div><div class="card2"><h3 style="">About page</h3><p style="">How it works and the team</p></div><div class="card2"><h3 style="">Gallery page</h3><p style="">Bootstrap carousel and modal</p></div></div><p class="t24" style="margin:0 0 8px">Same Bootstrap navbar, header and footer on every page. The grid fits laptop and phone screens.</p><p class="t24" style="margin:0">Works offline on localhost. A start script or the Node server runs the whole site.</p></section>
+<section class="sl light" data-title="Results"><h2>Results</h2><div class="grid g4" style="flex:none"><div class="card2"><div class="big">82%</div><p>164 of 200 test photos judged correctly</p></div><div class="card2"><div class="big">0</div><p>people without a card wrongly marked as wearing one</p></div><div class="card2"><div class="big" style="font-size:56px;white-space:nowrap;padding:8px 0 8px">36 / 100</div><p>card wearers missed by the colour check</p></div><div class="card2"><div class="big">64</div><p>automatic tests, all passing</p></div></div><p class="t24" style="margin:26px 0 8px">The program never passed a student without a card, which matters most for a check like this.</p><p class="t24" style="margin:0">Missed wearers happen when clothes have the same colour as the lanyard. A trained ID card model is the next step.</p></section>
+<section class="sl light" data-title="Conclusion"><h2>Conclusion</h2><div class="grid g2"><div class="card2"><h3>What was achieved</h3><ul class="t24"><li>A working six page website with HTML, CSS, JavaScript and Bootstrap</li><li>Responsive layout that fits laptop and phone screens</li><li>Runs on localhost, so student data stays private</li></ul></div>
+<div class="card2"><h3>Future work</h3><ul class="t24"><li>Rebuild the pages as React components with a router</li><li>A daily chart page of students without a card</li><li>Set the band colour from a photo of the real card</li><li>Add a model trained on photos of the RVU ID card</li></ul></div></div></section>
+<section class="sl light" data-title="Screenshots 1"><h2 style="margin-bottom:16px">Screenshots: Home, Upload and Settings</h2><div class="shots"><figure style="flex:2"><img src="img/deck/home-page.png" alt="Home page with the sample result"><figcaption>Home page with the sample result</figcaption></figure>
+<div class="r" style="flex:1;display:flex;flex-direction:column;gap:10px"><figure><img src="img/deck/upload-page.png" alt="Upload page"><figcaption>Upload page: Bootstrap navbar, cards and form controls</figcaption></figure>
+<figure><img src="img/deck/settings-page.png" alt="Settings page"><figcaption>Settings page: red alert box from JavaScript when a value is wrong</figcaption></figure></div></div></section>
+<section class="sl light" data-title="Screenshots 2"><h2 style="margin-bottom:16px;font-size:44px">Screenshots: History, About, Gallery and Phone View</h2><div class="shots">
+<figure><img src="img/deck/history-page.png" alt="History page"><figcaption>History page: striped tables and the delete box</figcaption></figure>
+<figure><img src="img/deck/about-page.png" alt="About page"><figcaption>About page</figcaption></figure>
+<figure><img src="img/deck/gallery-page.png" alt="Gallery page"><figcaption>Gallery page</figcaption></figure>
+<figure style="flex:.45"><img src="img/deck/phone-view.png" alt="Phone view"><figcaption>Phone view: the menu folds into a button</figcaption></figure></div></section>
+<section class="sl light" data-title="References"><h2>References</h2><p style="font-size:22px;margin:0 0 6px">[1] W3C, HTML Living Standard and CSS Specifications, World Wide Web Consortium.</p><p style="font-size:22px;margin:0 0 6px">[2] Mozilla Developer Network, HTML, CSS and JavaScript Reference Guides.</p><p style="font-size:22px;margin:0 0 6px">[3] Bootstrap Team, Bootstrap 5.3 Documentation, 2024.</p><p style="font-size:22px;margin:0 0 6px">[4] Ultralytics, YOLO11 Pose Estimation Models, 2024.</p><p style="font-size:22px;margin:0 0 6px">[5] S. Ramirez, FastAPI Framework Documentation.</p><p style="font-size:22px;margin:0 0 6px">[6] G. Bradski, "The OpenCV Library", Dr. Dobb's Journal of Software Tools, 2000.</p><p style="font-size:22px;margin:0 0 6px">[7] Microsoft, ONNX Runtime Documentation.</p><p style="font-size:22px;margin:0 0 6px">[8] RV University, CS1309 Web Technology Course Outline, 2026.</p><p style="font-size:22px;margin:0 0 6px">[9] Source code: <a href="https://github.com/YajatGhule/rvu-id-detector">github.com/YajatGhule/rvu-id-detector</a></p><p style="font-size:22px;margin:0 0 6px">[10] Live website: <a href="https://yajatghule.github.io/rvu-id-detector/">yajatghule.github.io/rvu-id-detector</a></p></section>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-outline-secondary" id="prev" type="button">Previous</button>
+          <span id="count" class="text-muted"></span>
+          <button class="btn btn-warning" id="next" type="button">Next</button>
+          <button class="btn btn-outline-secondary" id="full" type="button">Full screen</button>
+          <a class="btn btn-outline-secondary" href="presentation.pptx" download>Download (PowerPoint)</a>
+          <a class="btn btn-outline-secondary" href="https://github.com/YajatGhule/rvu-id-detector">Source code</a>
         </div>
       </div>
     </main>
@@ -54,5 +125,33 @@
 
     <script src="bootstrap/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
+    <script>
+      // slide viewer: show one slide at a time and scale the 1280 x 720 stage to the frame
+      const slides = document.querySelectorAll(".sl");
+      const frame = document.getElementById("frame");
+      const stage = document.getElementById("stage");
+      let index = 0;
+      function show(n) {
+        index = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle("on", i === index));
+        document.getElementById("count").textContent = "Slide " + (index + 1) + " of " + slides.length;
+        document.getElementById("prev").disabled = index === 0;
+        document.getElementById("next").disabled = index === slides.length - 1;
+        window.history.replaceState(null, "", "#" + (index + 1));
+      }
+      function fit() { stage.style.transform = "scale(" + frame.clientWidth / 1280 + ")"; }
+      document.getElementById("prev").addEventListener("click", () => show(index - 1));
+      document.getElementById("next").addEventListener("click", () => show(index + 1));
+      document.getElementById("full").addEventListener("click", () => frame.requestFullscreen && frame.requestFullscreen());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") show(index + 1);
+        if (e.key === "ArrowLeft") show(index - 1);
+      });
+      frame.addEventListener("click", (e) => { if (!e.target.closest("a")) show(index + 1); });
+      window.addEventListener("resize", fit);
+      document.addEventListener("fullscreenchange", fit);
+      fit();
+      show((parseInt(location.hash.slice(1)) || 1) - 1);
+    </script>
   </body>
 </html>
