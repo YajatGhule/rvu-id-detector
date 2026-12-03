@@ -8,12 +8,23 @@ Every row below says where the topic is used in the code (`file:line`) and gives
 
 ## Summary
 
-| Level | Person | Topics | Rows |
-|---|---|---|---|
-| 1 (hardest) | Yajat Vinay Ghule | Advanced HTML and CSS, and the whole back end | 14 |
-| 2 (hard) | Vivin Premsagar K | React and ES6 | 8 |
-| 3 (medium) | Mallikarjuna | JavaScript, the DOM and Bootstrap | 11 |
-| 4 (easiest) | Yaksha M | HTML basics and basic CSS | 11 |
+| Level | Person | Topics | Rows | Slides |
+|---|---|---|---|---|
+| 1 (hardest) | Yajat Vinay Ghule | Advanced HTML and CSS, and the whole back end | 14 | 1-10 |
+| 2 (hard) | Vivin Premsagar K | React and ES6 | 8 | 19-25 |
+| 3 (medium) | Mallikarjuna | JavaScript, the DOM and Bootstrap | 11 | 14-18 |
+| 4 (easiest) | Yaksha M | HTML basics and basic CSS | 11 | 11-13 |
+
+## Speaking order and slide allocation
+
+The 25 slides are presented in four blocks: Yajat opens, Yaksha has the middle, then Mallikarjuna, then Vivin closes. The same numbers are on slide 24 of both decks and in the Who Did What PDF.
+
+| Slides | Presenter | Content |
+|---|---|---|
+| 1-10 | Yajat | Title, agenda, abstract, existing system, proposed system, methodology, team split, CSS layout, responsive design and forms, back end |
+| 11-13 | Yaksha | HTML elements, CSS basics, Figma |
+| 14-18 | Mallikarjuna | JavaScript and the DOM, Bootstrap, outcome, screenshots 1 and 2 |
+| 19-25 | Vivin | ES6, React, React Router, results, conclusion, who did what, references |
 
 ## Syllabus coverage
 

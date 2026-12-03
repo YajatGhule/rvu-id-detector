@@ -210,7 +210,3 @@ main a:not(.btn):active {
 .page-title p {
   max-width: 60ch; /* ch = width of the digit 0, keeps lines easy to read */
 }
-
-/* slide viewer: a 16:9 box that shrinks with the page width */
-.viewer { position: relative; width: 100%; aspect-ratio: 16 / 9; }
-.viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid #ccc; }

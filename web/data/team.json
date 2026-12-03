@@ -1,47 +1,55 @@
 [
- {
-  "name": "Yajat Vinay Ghule",
-  "usn": "2RUA26CSE0154",
-  "studentId": "RVUM26CSE031",
-  "level": "1. Hardest",
-  "topics": [
-   "Cascade, specificity, box model, units",
-   "Flexbox, Grid, responsive images, media queries",
-   "Forms with validation attributes",
-   "Back end: FastAPI, YOLO11, tracker, SQLite"
-  ]
- },
- {
-  "name": "Vivin Premsagar K",
-  "usn": "2RUA26CSE0152",
-  "studentId": "RVUM26CSE047",
-  "level": "2. Hard",
-  "topics": [
-   "React: JSX, components, props",
-   "useState, useEffect, React Router",
-   "ES6: arrow functions, destructuring, spread"
-  ]
- },
- {
-  "name": "Mallikarjuna",
-  "usn": "2RUA26CSE0067",
-  "studentId": "RVUM26CSE141",
-  "level": "3. Medium",
-  "topics": [
-   "JavaScript: functions, arrays, objects",
-   "DOM manipulation, events, form validation",
-   "Bootstrap: grid, navbar, cards, modal, carousel"
-  ]
- },
- {
-  "name": "Yaksha M",
-  "usn": "2RUA26CSE0155",
-  "studentId": "RVUM26CSE179",
-  "level": "4. Easiest",
-  "topics": [
-   "HTML: structure, semantic tags, lists, links, images, tables",
-   "Basic CSS: selectors, text, font, background, border",
-   "Static vs dynamic website, Figma overview"
-  ]
- }
+  {
+    "name": "Yajat Vinay Ghule",
+    "usn": "2RUA26CSE0154",
+    "studentId": "RVUM26CSE031",
+    "level": "1. Hardest",
+    "topics": [
+      "Cascade, specificity, box model, units",
+      "Flexbox, Grid, responsive images, media queries",
+      "Forms with validation attributes",
+      "Back end: FastAPI, YOLO11, tracker, SQLite"
+    ],
+    "speaks": "Opens the talk",
+    "slides": "1-10"
+  },
+  {
+    "name": "Vivin Premsagar K",
+    "usn": "2RUA26CSE0152",
+    "studentId": "RVUM26CSE047",
+    "level": "2. Hard",
+    "topics": [
+      "React: JSX, components, props",
+      "useState, useEffect, React Router",
+      "ES6: arrow functions, destructuring, spread"
+    ],
+    "speaks": "Closes the talk",
+    "slides": "19-25"
+  },
+  {
+    "name": "Mallikarjuna",
+    "usn": "2RUA26CSE0067",
+    "studentId": "RVUM26CSE141",
+    "level": "3. Medium",
+    "topics": [
+      "JavaScript: functions, arrays, objects",
+      "DOM manipulation, events, form validation",
+      "Bootstrap: grid, navbar, cards, modal, carousel"
+    ],
+    "speaks": "Third",
+    "slides": "14-18"
+  },
+  {
+    "name": "Yaksha M",
+    "usn": "2RUA26CSE0155",
+    "studentId": "RVUM26CSE179",
+    "level": "4. Easiest",
+    "topics": [
+      "HTML: structure, semantic tags, lists, links, images, tables",
+      "Basic CSS: selectors, text, font, background, border",
+      "Static vs dynamic website, Figma overview"
+    ],
+    "speaks": "Middle",
+    "slides": "11-13"
+  }
 ]
