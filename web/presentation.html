@@ -8,7 +8,11 @@
     <link rel="stylesheet" href="style.css" />
     <style>
       .sl.px { padding: 0; display: none; overflow: hidden; background: #fff; color: #14213d; }
-      .sl.px.on { display: block; }
+      .sl.px.on { display: block; animation: slide-in 0.45s ease both; }
+      .stage.back .sl.px.on { animation-name: slide-back; }
+      @keyframes slide-in { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+      @keyframes slide-back { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .sl.px.on { animation: none; } }
       .sl.px .o { position: absolute; margin: 0; }
       .sl.px table { margin: 0; width: auto; }
       .sl.px td { box-shadow: none; }
@@ -131,7 +135,9 @@
       const stage = document.getElementById("stage");
       let index = 0;
       function show(n) {
-        index = Math.max(0, Math.min(slides.length - 1, n));
+        const next = Math.max(0, Math.min(slides.length - 1, n));
+        stage.classList.toggle("back", next < index); // pick the slide direction
+        index = next;
         slides.forEach((s, i) => s.classList.toggle("on", i === index));
         document.getElementById("count").textContent = "Slide " + (index + 1) + " of " + slides.length;
         document.getElementById("prev").disabled = index === 0;
