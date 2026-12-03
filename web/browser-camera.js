@@ -5,7 +5,8 @@
 // It follows the same steps as the Python code in idcard/:
 //   1. the webcam picture comes from navigator.mediaDevices.getUserMedia
 //   2. the YOLO11 pose model (models/yolo11n-pose.onnx) finds people and their shoulders
-//      and hips, using ONNX Runtime Web (the JavaScript version of ONNX Runtime)
+//      and hips, using ONNX Runtime Web (the JavaScript version of ONNX Runtime).
+//      This runs in a Web Worker (detector-worker.js) so the page stays smooth
 //   3. a simple tracker gives each person a number that stays the same between frames
 //   4. the chest area is checked for a thin strap in the band colour
 //   5. the result is smoothed over 15 frames so the label does not flicker
@@ -13,7 +14,6 @@
 
 const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const MODEL_URL = "models/yolo11n-pose.onnx";
-const SIZE = 640; // the model looks at a 640 x 640 picture
 
 // same numbers as the Python code
 const PERSON_CONF = 0.4;
@@ -27,23 +27,55 @@ const COLORS = { WEARING: "#3cb43c", NOT_WEARING: "#dc2828", UNSURE: "#969696" }
 const cam = {
   video: null,
   canvas: null,
-  session: null,
-  input: document.createElement("canvas"), // 640 x 640 picture for the model
+  worker: null, // the Web Worker that runs the model
+  pending: null, // the answer we are waiting for from the worker
+  frame: document.createElement("canvas"), // the camera picture the detector is working on
   work: document.createElement("canvas"), // small chest picture for the colour check
   tracks: [],
   nextId: 1,
   running: false,
 };
 
-// ---- loading things ------------------------------------------------------------------
-function loadScript(src) {
+// ---- more CPU cores on GitHub Pages ---------------------------------------------------
+// Pages cannot send the headers for several cores, so coi-sw.js adds them. The first visit
+// reloads once so the page is served with the headers. If anything fails we simply use one core.
+(function useMoreCores() {
+  try {
+    const canDo = "serviceWorker" in navigator && window.isSecureContext && "credentialless" in HTMLIFrameElement.prototype;
+    if (self.crossOriginIsolated || !canDo || sessionStorage.getItem("coi-tried")) return;
+    sessionStorage.setItem("coi-tried", "1");
+    navigator.serviceWorker.register("coi-sw.js").then((registration) => {
+      const reload = () => location.reload();
+      if (registration.active && !navigator.serviceWorker.controller) reload();
+      else navigator.serviceWorker.addEventListener("controllerchange", reload);
+    });
+  } catch (error) {
+    console.log("Could not start the extra cores helper:", error.message);
+  }
+})();
+
+// ---- talking to the worker ------------------------------------------------------------
+// ask() sends one message and gives back a promise for the answer (one question at a time)
+function ask(message, transfer) {
   return new Promise((resolve, reject) => {
-    const tag = document.createElement("script");
-    tag.src = src;
-    tag.onload = resolve;
-    tag.onerror = () => reject(new Error("could not load " + src));
-    document.head.appendChild(tag);
+    cam.pending = { resolve, reject };
+    cam.worker.postMessage(message, transfer || []);
   });
+}
+
+function startWorker() {
+  cam.worker = new Worker("detector-worker.js");
+  cam.worker.onmessage = (event) => {
+    const waiting = cam.pending;
+    cam.pending = null;
+    if (!waiting) return;
+    if (event.data.error) waiting.reject(new Error(event.data.error));
+    else waiting.resolve(event.data);
+  };
+  cam.worker.onerror = (event) => {
+    if (cam.pending) cam.pending.reject(new Error(event.message || "the worker stopped"));
+    cam.pending = null;
+  };
 }
 
 async function startBrowserCamera() {
@@ -53,7 +85,7 @@ async function startBrowserCamera() {
   try {
     status.textContent = "Asking for the camera...";
     const stream = await navigator.mediaDevices.getUserMedia({
-      video: { width: 640, height: 480, facingMode: "user" },
+      video: { width: 640, height: 480, facingMode: chosen("cam-facing") },
       audio: false,
     });
     // the <video> stays hidden on the page: we only copy its pictures onto the canvas
@@ -62,11 +94,9 @@ async function startBrowserCamera() {
     await cam.video.play();
 
     status.textContent = "Loading the detector (about 12 MB, only the first time)...";
-    if (!window.ort) await loadScript(ORT_URL + "ort.webgpu.min.js");
-    ort.env.wasm.wasmPaths = ORT_URL;
-    // use several CPU cores when the page is allowed to (the Node.js server allows it)
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
-    cam.session = await createSession();
+    if (!cam.worker) startWorker();
+    const ready = await ask({ type: "init", ortUrl: ORT_URL, modelUrl: MODEL_URL });
+    cam.backend = ready.backend;
 
     // swap the sample picture for a canvas that shows the camera
     const live = document.getElementById("live");
@@ -80,6 +110,7 @@ async function startBrowserCamera() {
     button.hidden = true;
     document.getElementById("cam-stop").hidden = false;
     cam.running = true;
+    drawLoop();
     loop();
   } catch (error) {
     console.error(error);
@@ -87,21 +118,6 @@ async function startBrowserCamera() {
     button.disabled = false;
     showMessage("Could not start the camera: " + error.message, true);
   }
-}
-
-// try the graphics card first (WebGPU, much faster), and the CPU (WebAssembly) if that fails
-async function createSession() {
-  if (navigator.gpu) {
-    try {
-      const session = await ort.InferenceSession.create(MODEL_URL, { executionProviders: ["webgpu"] });
-      cam.backend = "graphics card";
-      return session;
-    } catch (error) {
-      console.log("WebGPU did not work, using the CPU:", error.message);
-    }
-  }
-  cam.backend = ort.env.wasm.numThreads > 1 ? `CPU, ${ort.env.wasm.numThreads} cores` : "CPU";
-  return ort.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"] });
 }
 
 function stopBrowserCamera() {
@@ -116,86 +132,62 @@ function stopBrowserCamera() {
   button.disabled = false;
 }
 
-// ---- main loop: one frame at a time ----------------------------------------------------
+// value of the picked radio button in a group, e.g. chosen("cam-show") gives "all" or "bad"
+function chosen(group) {
+  return document.querySelector(`input[name="${group}"]:checked`).value;
+}
+
+// ---- two loops ---------------------------------------------------------------------------
+// drawLoop shows the camera smoothly (about 60 times a second) with the latest boxes on top.
+// loop runs the detector as fast as it can (a few times a second) and updates those boxes.
+// Keeping them apart means the boxes never disappear while the detector is busy.
+const KEEP_BOX_FRAMES = 5; // keep showing a person's box for this many missed detections
+
+function drawLoop() {
+  if (!cam.running) return;
+  const ctx = cam.canvas.getContext("2d");
+  ctx.drawImage(cam.video, 0, 0, cam.canvas.width, cam.canvas.height);
+  for (const t of cam.tracks) {
+    const wanted = chosen("cam-show") === "all" || t.state === "NOT_WEARING";
+    if (wanted && t.lost <= KEEP_BOX_FRAMES) drawBox(ctx, t, t.state);
+  }
+  requestAnimationFrame(drawLoop);
+}
+
 async function loop() {
   if (!cam.running) return;
   const started = performance.now();
-  const ctx = cam.canvas.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(cam.video, 0, 0, cam.canvas.width, cam.canvas.height);
-  const frame = ctx.getImageData(0, 0, cam.canvas.width, cam.canvas.height);
+  // copy the current camera picture, so the model and the colour check see the same frame
+  cam.frame.width = cam.video.videoWidth;
+  cam.frame.height = cam.video.videoHeight;
+  const fctx = cam.frame.getContext("2d", { willReadFrequently: true });
+  fctx.drawImage(cam.video, 0, 0);
+  const frame = fctx.getImageData(0, 0, cam.frame.width, cam.frame.height);
 
-  const people = await detectPeople();
+  const sent = performance.now();
+  const bitmap = await createImageBitmap(cam.frame); // a copy the worker can take over
+  const answer = await ask({ type: "detect", bitmap, w: cam.frame.width, h: cam.frame.height }, [bitmap]);
+  const people = answer.people;
+  const waited = performance.now() - sent;
   const tracked = updateTracks(people);
   const bandColor = document.getElementById("cam-color").value;
   let wearing = 0, notWearing = 0, unsure = 0;
-  // check every chest first, then draw, so the boxes do not end up in the colour check
-  for (const t of tracked) smooth(t, frameScore(frame, t.keypoints, bandColor));
   for (const t of tracked) {
+    smooth(t, frameScore(frame, t.keypoints, bandColor));
     if (t.state === "WEARING") wearing++;
     else if (t.state === "NOT_WEARING") notWearing++;
     else unsure++;
-    drawBox(ctx, t, t.state);
   }
   const ms = Math.round(performance.now() - started);
+  // timing: model = the neural network, prep + post = getting the picture in and the boxes out
+  const model = Math.round(answer.modelMs), other = Math.round(answer.prepMs + answer.postMs);
   document.getElementById("cam-count").textContent =
-    `People: ${tracked.length} | Wearing: ${wearing} | Not wearing: ${notWearing} | Not sure: ${unsure} | ${ms} ms per frame (${cam.backend})`;
-  requestAnimationFrame(loop);
+    `People: ${tracked.length} | Wearing: ${wearing} | Not wearing: ${notWearing} | Not sure: ${unsure} | ` +
+    `${ms} ms per frame (model ${model}, prep+post ${other}, wait ${Math.round(waited)}) | ${cam.backend}`;
+  setTimeout(loop, 0); // start the next detection straight away
 }
 
-// ---- step 2: the pose model ---------------------------------------------------------------
-async function detectPeople() {
-  const w = cam.video.videoWidth, h = cam.video.videoHeight;
-  // letterbox: shrink to fit 640 x 640 and fill the rest with grey (like Ultralytics)
-  const scale = Math.min(SIZE / w, SIZE / h);
-  const newW = Math.round(w * scale), newH = Math.round(h * scale);
-  const padX = Math.round((SIZE - newW) / 2 - 0.1), padY = Math.round((SIZE - newH) / 2 - 0.1);
-  cam.input.width = SIZE;
-  cam.input.height = SIZE;
-  const ictx = cam.input.getContext("2d", { willReadFrequently: true });
-  ictx.fillStyle = "rgb(114,114,114)";
-  ictx.fillRect(0, 0, SIZE, SIZE);
-  ictx.drawImage(cam.video, padX, padY, newW, newH);
-  const pixels = ictx.getImageData(0, 0, SIZE, SIZE).data;
-
-  // the model wants three planes (red, green, blue) with values from 0 to 1
-  const area = SIZE * SIZE;
-  const data = new Float32Array(3 * area);
-  for (let i = 0; i < area; i++) {
-    data[i] = pixels[i * 4] / 255;
-    data[area + i] = pixels[i * 4 + 1] / 255;
-    data[2 * area + i] = pixels[i * 4 + 2] / 255;
-  }
-  const tensor = new ort.Tensor("float32", data, [1, 3, SIZE, SIZE]);
-  const result = await cam.session.run({ [cam.session.inputNames[0]]: tensor });
-  const out = result[cam.session.outputNames[0]].data; // shape 1 x 56 x 8400
-  const n = 8400;
-
-  // every column is one guess: cx, cy, w, h, score, then 17 keypoints (x, y, confidence)
-  let found = [];
-  for (let j = 0; j < n; j++) {
-    const score = out[4 * n + j];
-    if (score < 0.1) continue;
-    const cx = out[j], cy = out[n + j], bw = out[2 * n + j], bh = out[3 * n + j];
-    const box = [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2].map((v, k) =>
-      k % 2 === 0 ? (v - padX) / scale : (v - padY) / scale);
-    const keypoints = [];
-    for (let k = 0; k < 17; k++) {
-      keypoints.push([
-        (out[(5 + k * 3) * n + j] - padX) / scale,
-        (out[(6 + k * 3) * n + j] - padY) / scale,
-        out[(7 + k * 3) * n + j],
-      ]);
-    }
-    found.push({ box, score, keypoints });
-  }
-  // non maximum suppression: keep the best box and drop the ones that overlap it
-  found.sort((a, b) => b.score - a.score);
-  const kept = [];
-  for (const f of found) {
-    if (kept.every((k) => iou(k.box, f.box) < 0.45)) kept.push(f);
-  }
-  return kept;
-}
+// ---- step 2: the pose model runs in detector-worker.js (see that file) -------------------
 
 function iou(a, b) {
   const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]);
@@ -261,7 +253,7 @@ function frameScore(frame, keypoints, bandColor) {
   cam.work.width = W;
   cam.work.height = H;
   const wctx = cam.work.getContext("2d", { willReadFrequently: true });
-  wctx.drawImage(cam.canvas, x1, y1, x2 - x1, y2 - y1, 0, 0, W, H);
+  wctx.drawImage(cam.frame, x1, y1, x2 - x1, y2 - y1, 0, 0, W, H);
   const px = wctx.getImageData(0, 0, W, H).data;
 
   // mark the pixels that are close to the band colour
@@ -421,5 +413,9 @@ function drawBox(ctx, t, state) {
 }
 
 // ---- buttons ------------------------------------------------------------------------------
-document.getElementById("cam-start").addEventListener("click", startBrowserCamera);
+// the controls are a form: pressing the button submits it, and we start the camera instead
+document.getElementById("cam-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  startBrowserCamera();
+});
 document.getElementById("cam-stop").addEventListener("click", stopBrowserCamera);

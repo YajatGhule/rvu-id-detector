@@ -1,0 +1,266 @@
+[
+ {
+  "person": "Yajat",
+  "module": "Back end",
+  "topic": "FastAPI routes: live stream and upload",
+  "where": "idcard/server.py:104"
+ },
+ {
+  "person": "Yajat",
+  "module": "Back end",
+  "topic": "Detection pipeline (YOLO11 pose model)",
+  "where": "idcard/pipeline.py:31"
+ },
+ {
+  "person": "Yajat",
+  "module": "Back end",
+  "topic": "Tracker, fusion and chest area",
+  "where": "idcard/tracker.py:46"
+ },
+ {
+  "person": "Yajat",
+  "module": "Back end",
+  "topic": "SQLite history table",
+  "where": "idcard/store.py:22"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "The cascade and CSS specificity",
+  "where": "web/style.css:206"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "Box model",
+  "where": "web/style.css:15"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "CSS units (px, %, rem, em, vh, ch)",
+  "where": "web/style.css:209"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "CSS Flexbox layout",
+  "where": "web/style.css:162"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "CSS Grid layout",
+  "where": "web/style.css:180"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "CSS variables",
+  "where": "web/style.css:7"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "Responsive design with a media query",
+  "where": "web/style.css:132"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 3",
+  "topic": "Responsive images (srcset and sizes)",
+  "where": "web/gallery.html:102"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 1",
+  "topic": "Forms with validation attributes",
+  "where": "web/settings.html:56"
+ },
+ {
+  "person": "Yajat",
+  "module": "Module 1",
+  "topic": "Semantic aside and section",
+  "where": "web/index.html:94"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "JSX and functional components",
+  "where": "web-react/src/App.jsx:10"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "Props",
+  "where": "web-react/src/components/ResultTile.jsx:2"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "useState hook",
+  "where": "web-react/src/pages/Team.jsx:2"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "useEffect hook",
+  "where": "web-react/src/pages/Results.jsx:11"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "React Router (HashRouter, Routes, NavLink)",
+  "where": "web-react/src/App.jsx:15"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "ES6 arrow function",
+  "where": "web/script.js:27"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "ES6 destructuring",
+  "where": "web/script.js:31"
+ },
+ {
+  "person": "Vivin",
+  "module": "Module 4",
+  "topic": "ES6 spread operator",
+  "where": "web/script.js:149"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 4",
+  "topic": "Variables, arrays and objects",
+  "where": "web/script.js:5"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 4",
+  "topic": "JavaScript functions",
+  "where": "web/script.js:18"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 4",
+  "topic": "DOM manipulation",
+  "where": "web/script.js:143"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 4",
+  "topic": "Event handling",
+  "where": "web/script.js:42"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 4",
+  "topic": "JavaScript form validation",
+  "where": "web/script.js:92"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 5",
+  "topic": "Bootstrap grid system",
+  "where": "web/index.html:41"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 5",
+  "topic": "Bootstrap navbar",
+  "where": "web/index.html:13"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 5",
+  "topic": "Bootstrap cards and buttons",
+  "where": "web/gallery.html:74"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 5",
+  "topic": "Bootstrap modal",
+  "where": "web/gallery.html:141"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 5",
+  "topic": "Bootstrap carousel",
+  "where": "web/gallery.html:43"
+ },
+ {
+  "person": "Mallikarjuna",
+  "module": "Module 5",
+  "topic": "Bootstrap forms",
+  "where": "web/settings.html:50"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "Static vs dynamic website",
+  "where": "web/about.html:52"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "Structure of an HTML document",
+  "where": "web/index.html:1"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "Semantic tags header, nav, main, footer",
+  "where": "web/index.html:33"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "Lists",
+  "where": "web/about.html:59"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "Links",
+  "where": "web/index.html:21"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "Images",
+  "where": "web/index.html:48"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 1",
+  "topic": "HTML tables",
+  "where": "web/about.html:94"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 2",
+  "topic": "CSS syntax and selectors",
+  "where": "web/style.css:53"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 2",
+  "topic": "Text, font, background and border properties",
+  "where": "web/style.css:37"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 3",
+  "topic": "CSS for links and tables",
+  "where": "web/style.css:139"
+ },
+ {
+  "person": "Yaksha",
+  "module": "Module 5",
+  "topic": "Figma overview (design before code)",
+  "where": "docs/FRONTEND_SPLIT.md"
+ }
+]
