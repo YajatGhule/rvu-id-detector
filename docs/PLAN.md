@@ -27,7 +27,7 @@ browser (plain HTML/CSS)            Python backend on 127.0.0.1:8000
 ```
 
 Boxes are drawn server side and streamed as MJPEG into an `<img>`, and every control is an
-HTML form. That means the site needs **zero JavaScript**, which is easy to defend in a viva.
+HTML form. That means the site needs **zero JavaScript**.
 One optional ~30-line `script.js` refreshes the live counters without a page reload.
 
 ## Detection pipeline (per frame)
@@ -117,7 +117,7 @@ and the camera loop structure in `memecam/tracking.py`.
 6. **Fusion + log**: full pipeline, history page, snapshots, CSV.
 7. **Uploads**: photo and video in, annotated file out.
 8. **GPU backends + installers**, `idcard doctor`, CI on Linux/Windows/macOS.
-9. **Polish**: README with screenshots, about page explaining the pipeline for the viva.
+9. **Polish**: README with screenshots, about page explaining the pipeline.
 
 ## What I need from you
 

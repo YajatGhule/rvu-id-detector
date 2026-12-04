@@ -256,11 +256,5 @@
   "module": "Module 3",
   "topic": "CSS for links and tables",
   "where": "web/style.css:139"
- },
- {
-  "person": "Yaksha",
-  "module": "Module 5",
-  "topic": "Figma overview (design before code)",
-  "where": "docs/FRONTEND_SPLIT.md"
  }
 ]
