@@ -1,10 +1,10 @@
 """FastAPI app: MJPEG stream, HTML fragments, form handlers, uploads, static files."""
-
 import asyncio
 import html
 import re
 import threading
 import uuid
+from dataclasses import replace
 from pathlib import Path
 from urllib.parse import quote
 
@@ -177,6 +177,10 @@ def create_app(root: Path = REPO_ROOT, pipeline_factory=None, source=None) -> Fa
 
     # ---- uploads ---------------------------------------------------------------
 
+    # Uploads always use the RVU lanyard colour, whatever is saved on the Settings page.
+    def use_lanyard_colour(p):
+        p.settings = replace(settings, band_color="#7b89ae", tolerance=15.0)
+
     def run_image(path: Path, out: Path):
         frame = cv2.imread(str(path))
         if frame is None:
@@ -186,6 +190,7 @@ def create_app(root: Path = REPO_ROOT, pipeline_factory=None, source=None) -> Fa
                 upload_pipeline["p"] = factory(settings)
             p = upload_pipeline["p"]
             p.reset()
+            use_lanyard_colour(p)
             people = []
             # Smoothing needs several frames to decide, so feed the same image repeatedly.
             for i in range(15):
@@ -205,6 +210,7 @@ def create_app(root: Path = REPO_ROOT, pipeline_factory=None, source=None) -> Fa
                 upload_pipeline["p"] = factory(settings)
             p = upload_pipeline["p"]
             p.reset()
+            use_lanyard_colour(p)
             count = 0
             while count < MAX_VIDEO_FRAMES:
                 ok, frame = cap.read()
