@@ -1,6 +1,6 @@
 # Demo setup (Samsung laptop, Intel Core Ultra 5 with Intel Arc)
 
-These steps run the website for the CIE-3 demo. Do them once at home, not in the exam room.
+These steps run the website for the SEE demo. Do them once at home, not in the exam room.
 
 ## 0. Quick way: the Windows scripts
 
